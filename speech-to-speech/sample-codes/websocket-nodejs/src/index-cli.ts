@@ -1,9 +1,9 @@
-import { fromIni } from "@aws-sdk/credential-providers";
-import { defaultProvider } from "@aws-sdk/credential-provider-node";
+import "dotenv/config";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import { NovaSonicBidirectionalStreamClient } from "./client";
 import { randomUUID } from "crypto";
+import { awsRegion, resolveAwsCredentials } from "./config";
 
 const AUDIO_FILE_PATH = './input-audio-example/japan16k.raw';
 const OUTPUT_DIR = './output';
@@ -36,8 +36,8 @@ async function main() {
                 maxConcurrentStreams: 10,
             },
             clientConfig: {
-                region: "us-east-1",
-                credentials: process.env.AWS_PROFILE ? fromIni({ profile: process.env.AWS_PROFILE }) : defaultProvider()
+                region: awsRegion,
+                credentials: resolveAwsCredentials()
             }
         });
 
